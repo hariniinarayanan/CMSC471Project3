@@ -1,0 +1,186 @@
+/* Styling follows the conventions of our Assignment 2 and Group 27 projects:
+   Inter + Merriweather, light panel sections, white bordered chart boxes, white tooltips. */
+:root {
+    --bg-page: #ffffff;
+    --bg-panel: #fafbfc;
+    --text-main: #333333;
+    --text-muted: #666666;
+    --blue: #1976D2;
+    --orange: #F57C00;
+    --slate: #2c3e50;
+    --font-sans: 'Inter', sans-serif;
+    --font-serif: 'Merriweather', serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.7;
+    margin: 0;
+    padding: 0;
+}
+
+/* ---------- header ---------- */
+.page-header { max-width: 1000px; margin: 4rem auto 2rem auto; padding: 0 2rem; box-sizing: border-box; }
+.page-header h1 { font-family: var(--font-serif); font-size: 2.5rem; font-weight: 700; margin: 0 0 0.5rem 0; color: #111; }
+.description { font-size: 1.05rem; color: #444; margin: 0 0 1.25rem 0; max-width: 760px; }
+
+.toc { display: flex; flex-wrap: wrap; gap: 8px; }
+.toc a {
+    text-decoration: none; color: var(--text-muted); font-size: 0.85rem;
+    padding: 4px 12px; border: 1px solid #ddd; border-radius: 4px; background: #fff;
+}
+.toc a:hover { color: #fff; background: var(--slate); border-color: var(--slate); }
+
+main { max-width: 1000px; margin: 0 auto; padding: 0 2rem 4rem 2rem; }
+
+/* ---------- section panels ---------- */
+.viz-section {
+    margin-bottom: 3rem; padding: 2.5rem; border-radius: 12px;
+    background-color: var(--bg-panel); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+    border: 1px solid #eaeaea;
+    scroll-margin-top: 1rem;
+}
+
+.section-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 1rem; flex-wrap: wrap; gap: 1rem; }
+h2 { font-family: var(--font-serif); font-size: 1.4rem; margin: 0; color: #222; }
+h3 { font-family: var(--font-serif); font-size: 1.1rem; margin-top: 0; }
+
+.lead { margin: 0 0 1.25rem 0; }
+.neg { color: var(--blue); font-weight: 600; }
+.pos { color: var(--orange); font-weight: 600; }
+code { font-size: 0.85em; background: #f0f2f4; padding: 1px 5px; border-radius: 4px; }
+
+/* ---------- controls ---------- */
+.controls { font-size: 0.9rem; color: var(--text-muted); display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.controls output { font-weight: 700; color: var(--text-main); font-variant-numeric: tabular-nums; }
+.ui-select { padding: 4px 8px; margin-left: 10px; border-radius: 4px; border: 1px solid #ccc; font-family: var(--font-sans); max-width: 70%; }
+input[type=range] { width: 150px; vertical-align: middle; margin-left: 10px; cursor: pointer; accent-color: var(--slate); }
+
+.ui-button {
+    background-color: var(--slate);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 12px;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.ui-button:hover { background-color: #1a252f; }
+
+/* toggle groups: era buttons, period, dataset, expectations mode */
+.toggle-group { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 1rem 0; }
+.toggle-group.inline { margin: 0 0 0 6px; }
+.toggle-group.vertical { flex-direction: column; }
+.toggle-group button {
+    font-family: var(--font-sans); font-size: 12px; font-weight: 600; cursor: pointer;
+    background: #fff; color: var(--slate); border: 1px solid #ccc; border-radius: 4px; padding: 6px 12px;
+    text-align: left; transition: background 0.2s, color 0.2s;
+}
+.toggle-group button:hover { border-color: var(--slate); }
+.toggle-group button.active { background: var(--slate); color: #fff; border-color: var(--slate); }
+
+/* ---------- layouts ---------- */
+.chart-panel-layout { display: flex; gap: 1.5rem; flex-wrap: wrap; margin: 0 0 1.5rem 0; align-items: flex-start; }
+.chart-panel-layout > .chart-container { flex: 2.2; min-width: 380px; }
+.side-panel { flex: 1; min-width: 220px; display: flex; flex-direction: column; gap: 12px; }
+.side-panel .ui-button { align-self: flex-start; }
+
+.dual-chart-layout { display: flex; gap: 1.5rem; flex-wrap: wrap; margin: 1rem 0 0.5rem 0; }
+.dual-chart-layout > .chart-container { flex: 1; min-width: 350px; }
+
+.chart-container {
+    position: relative; box-sizing: border-box;
+    background-color: white; border: 1px solid lightgray; border-radius: 5px; padding: 10px;
+    overflow: hidden;
+}
+.chart-container svg { display: block; width: 100%; height: auto; overflow: visible; }
+.full-chart { width: 100%; }
+.chart-control { font-size: 0.9rem; color: var(--text-muted); padding: 4px 6px 0 6px; }
+
+.hint { font-size: 0.85rem; color: #777; font-style: italic; margin: 0; }
+
+.stat-card {
+    background: #fff; border: 1px solid #f0f0f0; border-radius: 8px; padding: 1rem 1.1rem;
+    font-size: 0.9rem; color: #444; line-height: 1.6;
+}
+.stat-card.wide { margin: 0 0 0.5rem 0; }
+.stat-card .big { display: block; font-size: 30px; font-weight: 800; color: #111; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.stat-card .big-label { font-size: 12px; color: #777; }
+.era-text strong:first-child { display: block; font-family: var(--font-serif); font-size: 1rem; color: #222; margin-bottom: 4px; }
+
+.caption { font-size: 14px; color: gray; line-height: 1.5; margin: 10px 0 0 0; text-align: center; }
+
+.writeup { font-size: 0.95rem; color: #444; background: #ffffff; padding: 1.5rem; border-radius: 8px; border: 1px solid #f0f0f0; margin-top: 1rem; }
+.writeup:first-child { margin-top: 0; }
+.writeup p:last-child { margin-bottom: 0; }
+.writeup li { margin-bottom: 6px; }
+
+.divider { border: 0; height: 1px; background: linear-gradient(to right, transparent, #eaeaea, transparent); margin: 4rem 0; }
+
+/* ---------- chart anatomy (shared by all D3 charts) ---------- */
+.axis path, .axis line { stroke: gray; }
+.axis text { font-size: 12px; fill: #666; font-family: var(--font-sans); }
+.grid line { stroke: #000; stroke-opacity: 0.1; }
+.grid path { display: none; }
+.labels { font-size: 14px; fill: #333; font-family: var(--font-sans); }
+.chart-title { font-size: 18px; font-weight: 800; fill: #111; font-family: var(--font-sans); }
+.chart-subtitle { font-size: 12px; fill: #777; font-style: italic; font-family: var(--font-sans); }
+.annot { font-size: 12px; fill: #333; font-family: var(--font-sans); }
+.annot-muted { font-size: 11px; fill: #777; font-family: var(--font-sans); }
+.legendName { font-size: 13px; font-weight: 600; fill: #333; font-family: var(--font-sans); }
+
+.brush .selection { fill: var(--orange); fill-opacity: 0.12; stroke: var(--orange); }
+
+/* ---------- tooltip ---------- */
+.tooltip {
+    position: fixed; background: rgba(255, 255, 255, 0.95); border: 1px solid #ccc;
+    padding: 10px 15px; border-radius: 6px; font-size: 12px; line-height: 1.6; pointer-events: none;
+    opacity: 0; transition: opacity 0.15s; box-shadow: 0 4px 12px rgba(0,0,0,0.1); z-index: 10;
+    max-width: 260px; color: #333;
+}
+.tooltip b { font-size: 14px; }
+
+@media (max-width: 760px) {
+    .viz-section { padding: 1.25rem; }
+    .chart-panel-layout > .chart-container, .dual-chart-layout > .chart-container { min-width: 100%; }
+}
+
+/* hover outline on marks, as in Group 27 / Assignment 2 */
+.chart-container svg circle:hover { stroke: #000 !important; stroke-width: 2px !important; }
+
+/* ---------- additions for the disinflation story ---------- */
+.control-block { font-size: 0.9rem; color: var(--text-muted); }
+.control-block output { font-weight: 700; color: var(--text-main); }
+.control-block input[type=range] { width: 100%; margin: 4px 0 0 0; }
+.control-block .hint { margin-top: 2px; }
+
+.runs-table { width: 100%; border-collapse: collapse; font-size: 12px; background: #fff; border: 1px solid #f0f0f0; border-radius: 8px; }
+.runs-table th { text-align: left; color: #777; font-weight: 600; padding: 6px 8px; border-bottom: 1px solid #eee; }
+.runs-table td { padding: 5px 8px; border-bottom: 1px solid #f5f5f5; font-variant-numeric: tabular-nums; }
+.runs-table tr:first-child td { font-weight: 700; color: #111; }
+.runs-table:not(:has(tbody tr)) { display: none; }
+
+.chart-control-row { font-size: 0.9rem; color: var(--text-muted); margin: 0 0 0.75rem 0; }
+.check { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
+
+.badge { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+         padding: 2px 8px; border-radius: 4px; color: #fff; margin-bottom: 6px; }
+.badge.painless { background: var(--blue); }
+.badge.costly { background: var(--orange); }
+.stat-row { display: flex; gap: 16px; margin: 8px 0; }
+.stat-row div { flex: 1; }
+.stat-row .num { display: block; font-size: 22px; font-weight: 800; color: #111; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.stat-row .lbl { font-size: 11px; color: #777; line-height: 1.3; display: block; }
+
+.writeup.answer { border-left: 5px solid var(--blue); }
+.writeup.answer h3 { font-size: 1.25rem; }
+
+/* white halo keeps annotation text readable over dense marks */
+.annot, .annot-muted { paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }

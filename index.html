@@ -1,1 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Can a Country Beat Inflation Without Putting People Out of Work?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Merriweather:wght@300;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+    <header class="page-header">
+        <h1>Can a Country Beat Inflation Without Putting People Out of Work?</h1>
+        <p class="description">
+            When prices rise too fast, central banks step on the brakes. The textbook warning is that
+            cutting inflation <em>costs jobs</em>. We test that warning against five decades of real data:
+            the U.S. record, a model of why the cost varies, and hundreds of disinflation episodes around the world.
+        </p>
+        <nav class="toc">
+            <a href="#s1">1. The feared price</a>
+            <a href="#s2">2. America's attempts</a>
+            <a href="#s3">3. What sets the price</a>
+            <a href="#s4">4. Around the world</a>
+            <a href="#s5">5. A dataset that can't answer</a>
+            <a href="#answer">The answer</a>
+        </nav>
+    </header>
 
+    <main>
+        <!-- ============ 1. THE FEARED PRICE ============ -->
+        <section class="viz-section" id="s1">
+            <div class="section-header">
+                <h2>1. The feared price: the textbook trade-off</h2>
+                <div class="controls">
+                    <label for="target-slider"><strong>Cut inflation to: </strong><output id="target-out">2.0%</output></label>
+                    <input type="range" id="target-slider" min="0" max="10" step="0.5" value="2">
+                </div>
+            </div>
+            <p class="lead">The <strong>Phillips curve</strong> (Phillips 1958; Samuelson &amp; Solow 1960) says inflation
+                and unemployment move in opposite directions. If that is a fixed rule, a country with
+                <strong>10% inflation</strong> and <strong>4% unemployment</strong> can only bring prices under control
+                by sliding down the curve, toward more joblessness.</p>
+
+            <div class="chart-panel-layout">
+                <div class="chart-container"><svg id="chart-textbook"></svg></div>
+                <div class="side-panel">
+                    <p class="hint">Move the slider, or drag the orange dot, to pick an inflation target.</p>
+                    <div class="stat-card" id="s1-readout"></div>
+                </div>
+            </div>
+
+            <div class="writeup">
+                <p><strong>Note: </strong>This curve is a stylized function, <code>π = 60/u − 5</code>, drawn for
+                    illustration and not fitted to data. The job estimate assumes a labor force of 160 million,
+                    roughly the U.S. today. The rest of this page asks whether real economies are really bound by it.</p>
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <!-- ============ 2. AMERICA'S ATTEMPTS ============ -->
+        <section class="viz-section" id="s2">
+            <div class="section-header">
+                <h2>2. America's attempts, 1970–2021</h2>
+                <div class="controls">
+                    <button id="play-btn" class="ui-button">▶ Play</button>
+                    <label for="year-slider" style="margin-left: 20px;"><strong>Year: </strong><output id="year-out">2021</output></label>
+                    <input type="range" id="year-slider" min="1970" max="2021" step="1" value="2021">
+                </div>
+            </div>
+            <p class="lead">The U.S. has brought inflation down several times. Pick an episode to compare its
+                <strong>inflation cut</strong> with its <strong>job cost</strong>. Some were brutal. One was almost free.</p>
+
+            <div class="toggle-group" id="era-buttons"></div>
+
+            <div class="chart-panel-layout">
+                <div class="chart-container"><svg id="chart-us"></svg></div>
+                <div class="side-panel">
+                    <div class="stat-card era-text" id="era-text"></div>
+                </div>
+            </div>
+
+            <div class="chart-container full-chart">
+                <svg id="chart-monthly"></svg>
+            </div>
+            <p class="caption">The shaded band marks the selected episode. <strong>Brush</strong> (click and drag) across
+                the timeline to highlight any years in orange in the chart above. Double-click to clear.</p>
+        </section>
+
+        <hr class="divider">
+
+        <!-- ============ 3. WHAT SETS THE PRICE ============ -->
+        <section class="viz-section" id="s3">
+            <div class="section-header">
+                <h2>3. What sets the price? Credibility</h2>
+                <div class="controls">
+                    <strong>Try a strategy:</strong>
+                    <div class="toggle-group inline" id="sim-presets">
+                        <button data-c="0.1" data-u="9.5">Volcker-style</button>
+                        <button data-c="0" data-u="6.5">Gradualist</button>
+                        <button data-c="0.8" data-u="5.5">Credible bank</button>
+                    </div>
+                </div>
+            </div>
+            <p class="lead">Milton Friedman and Edmund Phelps argued that the cost depends on <strong>expectations</strong>.
+                If workers and firms expect high inflation, they keep raising wages and prices, and only unemployment
+                convinces them to stop. If they <strong>believe</strong> the central bank will hit its target, prices can fall
+                without the pain. The model below starts at 10% inflation and tries to reach the 2% target:
+                <code>inflation = expected − 0.5 × (u − 5.5%)</code>.</p>
+
+            <div class="chart-panel-layout">
+                <div class="chart-container"><svg id="chart-sim"></svg></div>
+                <div class="side-panel">
+                    <div class="control-block">
+                        <label for="sim-c"><strong>Credibility: </strong><output id="sim-c-out">0%</output></label>
+                        <input type="range" id="sim-c" min="0" max="1" step="0.05" value="0">
+                        <p class="hint">How much people trust the 2% target, versus expecting last year's inflation again.</p>
+                    </div>
+                    <div class="control-block">
+                        <label for="sim-u"><strong>Toughness: </strong>hold unemployment at <output id="sim-u-out">8.0%</output></label>
+                        <input type="range" id="sim-u" min="5.5" max="10" step="0.1" value="8">
+                    </div>
+                    <button id="sim-run" class="ui-button">▶ Run the policy</button>
+                    <div class="stat-card" id="sim-readout"></div>
+                    <table class="runs-table" id="runs-table">
+                        <thead><tr><th>Credibility</th><th>Unemp.</th><th>Years</th><th>Job cost</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="writeup">
+                <p><strong>How to read the cost: </strong>the shaded area in the lower chart is unemployment above the
+                    5.5% "natural" rate, added up over the years. One point for one year is about 1.6 million
+                    person-years of unemployment in a 160-million labor force. Try the same toughness with low and high
+                    credibility. With zero credibility, being tougher makes it <em>faster</em> but not <em>cheaper</em>.</p>
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <!-- ============ 4. AROUND THE WORLD ============ -->
+        <section class="viz-section" id="s4">
+            <div class="section-header">
+                <h2>4. Around the world: every disinflation since 1970</h2>
+                <div class="controls">
+                    <strong>Income group:</strong>
+                    <div class="toggle-group inline" id="income-seg">
+                        <button data-i="all" class="active">All</button>
+                        <button data-i="High income">High</button>
+                        <button data-i="Upper middle income">Upper mid</button>
+                        <button data-i="Lower middle income">Lower mid</button>
+                        <button data-i="Low income">Low</button>
+                    </div>
+                </div>
+            </div>
+            <p class="lead">We scanned every country for <strong>disinflation episodes</strong>: a year when inflation
+                peaked at 5% or more, followed within five years by a drop of at least 3 points and at least a third.
+                For each episode we measured how far unemployment <strong>rose</strong> at its worst. An episode is
+                <span class="neg">painless</span> if unemployment rose by 0.5 points or less, and
+                <span class="pos">costly</span> otherwise.</p>
+
+            <div class="chart-control-row">
+                <label class="check"><input type="checkbox" id="ilo-toggle"> Include modeled ILO unemployment
+                    estimates (more countries, but smoother, less reliable numbers)</label>
+            </div>
+
+            <div class="stat-card wide" id="world-summary"></div>
+
+            <div class="dual-chart-layout">
+                <div class="chart-container" style="flex: 1.5;"><svg id="chart-episodes"></svg></div>
+                <div class="chart-container"><svg id="chart-decades"></svg></div>
+            </div>
+            <p class="caption">Hover a dot for details and click it to see that episode below. Hover a decade bar
+                to highlight its episodes.</p>
+
+            <div class="chart-panel-layout" style="margin-top: 1.5rem;">
+                <div class="chart-container"><svg id="chart-country"></svg></div>
+                <div class="side-panel">
+                    <div class="stat-card" id="episode-card"></div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <!-- ============ 5. A DATASET THAT CAN'T ANSWER ============ -->
+        <section class="viz-section" id="s5">
+            <div class="section-header">
+                <h2>5. A dataset that can't answer the question</h2>
+                <div class="controls">
+                    <strong>Dataset:</strong>
+                    <div class="toggle-group inline" id="noise-seg">
+                        <button data-d="kaggle" class="active">Kaggle daily records</button>
+                        <button data-d="us">Real U.S. annual data</button>
+                    </div>
+                </div>
+            </div>
+            <p class="lead">Our third source, a popular Kaggle file of 3,000 daily "finance &amp; economics" records
+                (2000–2008), seems to offer a shortcut. It has inflation and unemployment for every day. If we ask the
+                same question (<em>when inflation falls, does unemployment rise?</em>), what does it say?</p>
+
+            <div class="chart-panel-layout">
+                <div class="chart-container"><svg id="chart-noise"></svg></div>
+                <div class="side-panel">
+                    <p class="hint">Each dot is one period's <em>change</em>. The upper-left quadrant is the feared outcome:
+                        inflation fell and unemployment rose.</p>
+                    <div class="stat-card" id="noise-readout"></div>
+                </div>
+            </div>
+
+            <div class="writeup">
+                <p><strong>Why we don't trust it: </strong>In the Kaggle file, every variable is spread evenly across a
+                    fixed range (for example, inflation 0–10% and unemployment 2–15%) and changes independently from day to day.
+                    That pattern indicates <strong>synthetic</strong> data. A real economy does not move unemployment from
+                    6.1% to 2.6% overnight. Its answer is a coin flip, so we use it only as a contrast.</p>
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <!-- ============ ANSWER + ABOUT ============ -->
+        <section class="viz-section" id="answer">
+            <div class="writeup answer">
+                <h3>So, can a country beat inflation without putting people out of work?</h3>
+                <p id="answer-text"><strong>Sometimes, but less often than you might hope, especially in rich economies.</strong></p>
+                <ul>
+                    <li><strong>The fear is real.</strong> America's biggest disinflation, the Volcker squeeze, pushed
+                        unemployment close to 10% (section 2).</li>
+                    <li><strong>It is not a law.</strong> Inflation can fall without job losses, for example in the U.S.
+                        in 2011–15. This happens when inflation came from a temporary shock, or when people trust the
+                        central bank (sections 2–3).</li>
+                    <li id="answer-world"><strong>Worldwide, the record is mixed.</strong></li>
+                    <li><strong>The lesson:</strong> the cheapest way to beat inflation is to have
+                        <em>credibility before you need it</em>. This is why modern central banks guard their inflation
+                        targets so closely.</li>
+                </ul>
+            </div>
+
+            <div class="writeup" id="about">
+                <h3>About this visualization</h3>
+                <p><strong>Leading question: </strong>Can a country beat inflation without putting people out of work?</p>
+                <p><strong>Dataset: </strong>We combined three data sources:</p>
+                <ul>
+                    <li><strong>inflation interest unemployment.csv</strong>: World Bank, <em>World Development
+                        Indicators</em> (CPI inflation FP.CPI.TOTL.ZG; real interest rate FR.INR.RINR; unemployment
+                        SL.UEM.TOTL.NE.ZS national estimate and SL.UEM.TOTL.ZS modeled ILO estimate), 1970–2021. Used in
+                        sections 2, 4 and 5. Aggregates such as "World" are excluded. Section 4 uses national estimates by
+                        default. The checkbox adds the modeled ILO series where no national estimate exists.</li>
+                    <li><strong>economics.csv</strong>: U.S. Federal Reserve Economic Data (FRED), St. Louis Fed, as
+                        packaged in the <code>ggplot2</code> R library. Monthly, July 1967 – April 2015: number unemployed,
+                        median duration of unemployment and personal savings rate. Used in section 2 to measure the human
+                        cost of each U.S. episode.</li>
+                    <li><strong>finance_economics_dataset.csv</strong>: Kaggle finance &amp; economics dataset (daily,
+                        2000–2008), 3,000 rows. Our analysis indicates it is synthetically generated (uniform distributions,
+                        lag-1 autocorrelation ≈ 0.01). Used in section 5 only, as a contrast case.</li>
+                </ul>
+                <p><strong>Method: </strong>A disinflation episode starts at a local inflation peak of at least 5%.
+                    It ends at the lowest inflation within the next five years, and only counts if inflation fell by at
+                    least 3 points and at least one third. The job cost is the highest unemployment rate during the
+                    episode minus the rate in the starting year. Episodes do not overlap. This is a descriptive
+                    measure. Unemployment can also rise for reasons unrelated to disinflation, such as global recessions.</p>
+                <p><strong>Interactions: </strong></p>
+                <ul>
+                    <li><strong>Direct manipulation:</strong> drag the target along the textbook curve (section 1).</li>
+                    <li><strong>Animation and dynamic filtering:</strong> play or scrub through U.S. years and select
+                        episodes (section 2).</li>
+                    <li><strong>Brushing and linking:</strong> the episode buttons shade the monthly timeline, and brushing
+                        the timeline highlights years in the scatterplot (section 2). Hovering a decade bar highlights its
+                        episodes (section 4).</li>
+                    <li><strong>Simulation:</strong> set credibility and toughness, run the policy and compare runs in a
+                        results table (section 3).</li>
+                    <li><strong>Overview + detail:</strong> click any episode to see that country's full path (section 4).</li>
+                    <li><strong>Details on demand:</strong> tooltips on every chart.</li>
+                </ul>
+                <p><strong>Design rationale: </strong>Blue and orange are used throughout because they stay
+                    distinguishable for the most common forms of color blindness. Blue always means "painless" or
+                    "the selected path", and orange always means "cost" or "your selection". Connected scatterplots keep
+                    time order visible. The simulator plots inflation and unemployment as two aligned panels instead of a
+                    dual-axis chart, so the job cost can be shown directly as a shaded area. Every chart has a title and a
+                    one-line instruction, and the simulation is labeled as a model so it is not mistaken for data.</p>
+                <p><strong>References: </strong>Phillips, A. W. (1958), <em>Economica</em>; Samuelson &amp; Solow (1960),
+                    <em>AER</em>; Friedman (1968), <em>AER</em>; Phelps (1967), <em>Economica</em>; Ball, L. (1994),
+                    "What Determines the Sacrifice Ratio?", NBER; <a href="https://d3js.org">D3.js v7</a> documentation.</p>
+                <p><strong>Development process: </strong>[TODO]</p>
+                <p><strong>AI usage: </strong>[TODO]</p>
+            </div>
+        </section>
+    </main>
+
+    <div id="tooltip" class="tooltip"></div>
+    <script src="js/script.js"></script>
+</body>
+</html>
