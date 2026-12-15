@@ -25,8 +25,8 @@ inflation must cost jobs, using real U.S. and international data plus a simple e
 
 ## Data
 - `data/inflation interest unemployment.csv`: World Bank World Development Indicators (CPI inflation, real interest
-  rate, unemployment national and modeled ILO estimates), 1970–2021.
-- `data/economics.csv`: FRED (St. Louis Fed) U.S. monthly series, as packaged in the R `ggplot2` library.
+  rate, unemployment national and modeled ILO estimates), 1970–2021. [Inflation, Interest and Unemployment Rate](https://www.kaggle.com/datasets/prasertk/inflation-interest-and-unemployment-rate)
+- `data/economics.csv`: FRED (St. Louis Fed) U.S. monthly series, as packaged in the R `ggplot2` library. [U.S. Economic Time Series](https://www.kaggle.com/datasets/utkarshx27/us-economic-time-series)
 - `data/finance_economics_dataset.csv`: Kaggle finance & economics dataset (daily, 2000–2008). Our analysis
   indicates it is synthetic (uniform distributions, lag-1 autocorrelation ≈ 0.01), so it is used only as a contrast case.
 
