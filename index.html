@@ -203,49 +203,7 @@
             </div>
 
             <div class="writeup" id="about">
-                <h3>About this visualization</h3>
-                <p><strong>Leading question: </strong>Can a country beat inflation without putting people out of work?</p>
-                <p><strong>Dataset: </strong>We combined two data sources:</p>
-                <ul>
-                    <li><strong>inflation interest unemployment.csv</strong>: World Bank, <em>World Development
-                        Indicators</em> (CPI inflation FP.CPI.TOTL.ZG; real interest rate FR.INR.RINR; unemployment
-                        SL.UEM.TOTL.NE.ZS national estimate and SL.UEM.TOTL.ZS modeled ILO estimate), 1970–2021. Used in
-                        sections 2 and 4. Aggregates such as "World" are excluded. Section 4 uses national estimates by
-                        default. The checkbox adds the modeled ILO series where no national estimate exists.</li>
-                    <li><strong>economics.csv</strong>: U.S. Federal Reserve Economic Data (FRED), St. Louis Fed, as
-                        packaged in the <code>ggplot2</code> R library. Monthly, July 1967 – April 2015: number unemployed,
-                        median duration of unemployment and personal savings rate. Used in section 2 to measure the human
-                        cost of each U.S. episode.</li>
-                </ul>
-                <p><strong>Method: </strong>A disinflation episode starts at a local inflation peak of at least 5%.
-                    It ends at the lowest inflation within the next five years, and only counts if inflation fell by at
-                    least 3 points and at least one third. The job cost is the highest unemployment rate during the
-                    episode minus the rate in the starting year. Episodes do not overlap. This is a descriptive
-                    measure. Unemployment can also rise for reasons unrelated to disinflation, such as global recessions.</p>
-                <p><strong>Interactions: </strong></p>
-                <ul>
-                    <li><strong>Direct manipulation:</strong> drag the target along the textbook curve (section 1).</li>
-                    <li><strong>Animation and dynamic filtering:</strong> play or scrub through U.S. years and select
-                        episodes (section 2).</li>
-                    <li><strong>Brushing and linking:</strong> the episode buttons shade the monthly timeline, and brushing
-                        the timeline highlights years in the scatterplot (section 2). Hovering a decade bar highlights its
-                        episodes (section 4).</li>
-                    <li><strong>Simulation:</strong> set credibility and toughness, run the policy and compare runs in a
-                        results table (section 3).</li>
-                    <li><strong>Overview + detail:</strong> click any episode to see that country's full path (section 4).</li>
-                    <li><strong>Details on demand:</strong> tooltips on every chart.</li>
-                </ul>
-                <p><strong>Design rationale: </strong>Blue and orange are used throughout because they stay
-                    distinguishable for the most common forms of color blindness. Blue always means "painless" or
-                    "the selected path", and orange always means "cost" or "your selection". Connected scatterplots keep
-                    time order visible. The simulator plots inflation and unemployment as two aligned panels instead of a
-                    dual-axis chart, so the job cost can be shown directly as a shaded area. Every chart has a title and a
-                    one-line instruction, and the simulation is labeled as a model so it is not mistaken for data.</p>
-                <p><strong>References: </strong>Phillips, A. W. (1958), <em>Economica</em>; Samuelson &amp; Solow (1960),
-                    <em>AER</em>; Friedman (1968), <em>AER</em>; Phelps (1967), <em>Economica</em>; Ball, L. (1994),
-                    "What Determines the Sacrifice Ratio?", NBER; <a href="https://d3js.org">D3.js v7</a> documentation.</p>
-                <p><strong>Development process: </strong>[TODO]</p>
-                <p><strong>AI usage: </strong>[TODO]</p>
+                <p><strong>AI usage: </strong> AI was used to assist with the development of the visualizations based of our leading question and ideas for how to best "solve" or explain the information. We also used AI to improve the efficiency and clarity of our writing.</p>
             </div>
         </section>
     </main>
