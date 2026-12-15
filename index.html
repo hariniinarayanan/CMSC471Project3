@@ -23,7 +23,6 @@
             <a href="#s2">2. America's attempts</a>
             <a href="#s3">3. What sets the price</a>
             <a href="#s4">4. Around the world</a>
-            <a href="#s5">5. A dataset that can't answer</a>
             <a href="#answer">The answer</a>
         </nav>
     </header>
@@ -185,41 +184,6 @@
 
         <hr class="divider">
 
-        <!-- ============ 5. A DATASET THAT CAN'T ANSWER ============ -->
-        <section class="viz-section" id="s5">
-            <div class="section-header">
-                <h2>5. A dataset that can't answer the question</h2>
-                <div class="controls">
-                    <strong>Dataset:</strong>
-                    <div class="toggle-group inline" id="noise-seg">
-                        <button data-d="kaggle" class="active">Kaggle daily records</button>
-                        <button data-d="us">Real U.S. annual data</button>
-                    </div>
-                </div>
-            </div>
-            <p class="lead">Our third source, a popular Kaggle file of 3,000 daily "finance &amp; economics" records
-                (2000–2008), seems to offer a shortcut. It has inflation and unemployment for every day. If we ask the
-                same question (<em>when inflation falls, does unemployment rise?</em>), what does it say?</p>
-
-            <div class="chart-panel-layout">
-                <div class="chart-container"><svg id="chart-noise"></svg></div>
-                <div class="side-panel">
-                    <p class="hint">Each dot is one period's <em>change</em>. The upper-left quadrant is the feared outcome:
-                        inflation fell and unemployment rose.</p>
-                    <div class="stat-card" id="noise-readout"></div>
-                </div>
-            </div>
-
-            <div class="writeup">
-                <p><strong>Why we don't trust it: </strong>In the Kaggle file, every variable is spread evenly across a
-                    fixed range (for example, inflation 0–10% and unemployment 2–15%) and changes independently from day to day.
-                    That pattern indicates <strong>synthetic</strong> data. A real economy does not move unemployment from
-                    6.1% to 2.6% overnight. Its answer is a coin flip, so we use it only as a contrast.</p>
-            </div>
-        </section>
-
-        <hr class="divider">
-
         <!-- ============ ANSWER + ABOUT ============ -->
         <section class="viz-section" id="answer">
             <div class="writeup answer">
@@ -241,20 +205,17 @@
             <div class="writeup" id="about">
                 <h3>About this visualization</h3>
                 <p><strong>Leading question: </strong>Can a country beat inflation without putting people out of work?</p>
-                <p><strong>Dataset: </strong>We combined three data sources:</p>
+                <p><strong>Dataset: </strong>We combined two data sources:</p>
                 <ul>
                     <li><strong>inflation interest unemployment.csv</strong>: World Bank, <em>World Development
                         Indicators</em> (CPI inflation FP.CPI.TOTL.ZG; real interest rate FR.INR.RINR; unemployment
                         SL.UEM.TOTL.NE.ZS national estimate and SL.UEM.TOTL.ZS modeled ILO estimate), 1970–2021. Used in
-                        sections 2, 4 and 5. Aggregates such as "World" are excluded. Section 4 uses national estimates by
+                        sections 2 and 4. Aggregates such as "World" are excluded. Section 4 uses national estimates by
                         default. The checkbox adds the modeled ILO series where no national estimate exists.</li>
                     <li><strong>economics.csv</strong>: U.S. Federal Reserve Economic Data (FRED), St. Louis Fed, as
                         packaged in the <code>ggplot2</code> R library. Monthly, July 1967 – April 2015: number unemployed,
                         median duration of unemployment and personal savings rate. Used in section 2 to measure the human
                         cost of each U.S. episode.</li>
-                    <li><strong>finance_economics_dataset.csv</strong>: Kaggle finance &amp; economics dataset (daily,
-                        2000–2008), 3,000 rows. Our analysis indicates it is synthetically generated (uniform distributions,
-                        lag-1 autocorrelation ≈ 0.01). Used in section 5 only, as a contrast case.</li>
                 </ul>
                 <p><strong>Method: </strong>A disinflation episode starts at a local inflation peak of at least 5%.
                     It ends at the lowest inflation within the next five years, and only counts if inflation fell by at

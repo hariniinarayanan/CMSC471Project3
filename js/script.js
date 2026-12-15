@@ -113,8 +113,7 @@ function findEpisodes(byCountry, useIlo) {
 Promise.all([
   d3.csv("data/inflation%20interest%20unemployment.csv"),
   d3.csv("data/economics.csv"),
-  d3.csv("data/finance_economics_dataset.csv")
-]).then(([wbRaw, econRaw, finRaw]) => {
+]).then(([wbRaw, econRaw]) => {
 
   const wb = wbRaw
     .filter(d => d.incomeLevel && d.incomeLevel !== "Aggregates" && d.incomeLevel !== "Not classified")
@@ -138,9 +137,6 @@ Promise.all([
     psavert: +d.psavert
   }));
 
-  const fin = finRaw.map(d => ({
-    date: d.Date, inflation: +d["Inflation Rate (%)"], unemp: +d["Unemployment Rate (%)"]
-  }));
 
   initTextbook();
   const usChart = initUS(us, econ);
@@ -148,7 +144,6 @@ Promise.all([
   usChart.setMonthly(monthly);
   initSim();
   initWorld(byCountry);
-  initNoise(fin, us, econ);
 }).catch(err => {
   console.error(err);
   d3.select("main").insert("p", ":first-child")
@@ -740,82 +735,4 @@ function drawEpisode(e) {
       <div><span class="num">${e.painless ? (e.du < 0.05 ? "none" : fmtPts(e.du)) : fmtPts(e.du)}</span><span class="lbl">rise in unemployment (${fmtPct(e.u0)} → peak ${fmtPct(e.uPeak)} in ${e.uPeakYear})</span></div>
     </div>
     ${e.painless ? "Inflation fell without a meaningful rise in joblessness." : "Bringing inflation down came with a clear rise in joblessness."}`);
-}
-
-/* =========================================================
- * 5. KAGGLE vs. REAL: when inflation falls, does unemployment rise?
- * ========================================================= */
-function initNoise(fin, us, econ) {
-  const { g, w, h } = makeSvg("#chart-noise", 640, 520, { top: 75, right: 30, bottom: 55, left: 65 });
-  addTitle("#chart-noise", 20, "When inflation falls, does unemployment rise?", "Each dot is the change from one period to the next. Dashed line = best linear fit.");
-  const x = d3.scaleLinear().range([0, w]);
-  const y = d3.scaleLinear().range([h, 0]);
-  const axesG = g.append("g"), quadG = g.append("g"), dotG = g.append("g");
-  const fitLine = g.append("line").attr("stroke", C.text).attr("stroke-width", 2).attr("stroke-dasharray", "6 4");
-  const label = g.append("text").attr("class", "annot").attr("font-weight", 700).attr("x", w).attr("y", -10).attr("text-anchor", "end");
-
-  const diffs = (arr, keyFn) => d3.pairs(arr).map(([a, b]) => ({
-    label: keyFn(b), dInf: b.inflation - a.inflation, dU: b.unemp - a.unemp
-  }));
-  const lag1 = arr => pearson(arr.slice(0, -1), arr.slice(1));
-  const finLag = lag1(fin.map(d => d.unemp)), econLag = lag1(econ.map(d => d.unemploy));
-
-  const sets = {
-    kaggle: { pts: diffs(fin, d => d.date), r: 3, op: 0.3, name: "Kaggle, day-to-day (n = 2,999)" },
-    us: { pts: diffs(us, d => d.year), r: 6, op: 0.85, name: "U.S., year-to-year (n = 51)" }
-  };
-
-  function render(key) {
-    const s = sets[key];
-    const ext = v => Math.max(1, d3.max(s.pts, p => Math.abs(v(p)))) * 1.08;
-    x.domain([-ext(p => p.dInf), ext(p => p.dInf)]);
-    y.domain([-ext(p => p.dU), ext(p => p.dU)]);
-    axesG.selectAll("*").remove();
-    drawAxes(axesG, x, y, w, h, "Change in inflation (pts)", "Change in unemployment (pts)",
-      { xFormat: d3.format("+"), yFormat: d3.format("+") });
-    quadG.selectAll("*").remove();
-    quadG.append("rect").attr("x", 0).attr("y", 0).attr("width", x(0)).attr("height", y(0)).attr("fill", C.orange).attr("fill-opacity", 0.08);
-    quadG.append("rect").attr("x", 0).attr("y", y(0)).attr("width", x(0)).attr("height", h - y(0)).attr("fill", C.blue).attr("fill-opacity", 0.08);
-    quadG.append("line").attr("x1", x(0)).attr("x2", x(0)).attr("y1", 0).attr("y2", h).attr("stroke", C.gray);
-    quadG.append("line").attr("x1", 0).attr("x2", w).attr("y1", y(0)).attr("y2", y(0)).attr("stroke", C.gray);
-    quadG.append("text").attr("class", "annot").attr("font-weight", 600).attr("fill", "#b35900").attr("x", 6).attr("y", 16)
-      .text("Inflation fell, jobs lost");
-    quadG.append("text").attr("class", "annot").attr("font-weight", 600).attr("fill", C.blueDark).attr("x", 6).attr("y", h - 8)
-      .text("Inflation fell, jobs gained");
-
-    dotG.selectAll("circle").data(s.pts, (d, i) => key + i).join(
-      enter => enter.append("circle").attr("cx", x(0)).attr("cy", y(0)).attr("r", 0)
-        .call(en => en.transition().duration(700).delay((d, i) => i % 300)
-          .attr("cx", d => x(d.dInf)).attr("cy", d => y(d.dU)).attr("r", s.r)),
-      update => update, exit => exit.transition().duration(300).attr("r", 0).remove())
-      .attr("fill", d => d.dInf < 0 ? (d.dU > 0 ? C.orange : C.blue) : C.gray)
-      .attr("fill-opacity", s.op).attr("stroke", key === "us" ? "#fff" : "none")
-      .on("mousemove", (e, d) => showTip(e, `<b>${d.label}</b><br>Inflation change: ${fmtPts(d.dInf)}<br>Unemployment change: ${fmtPts(d.dU)}`))
-      .on("mouseleave", hideTip);
-
-    const xs = s.pts.map(p => p.dInf), ysv = s.pts.map(p => p.dU);
-    const r = pearson(xs, ysv);
-    const mx = d3.mean(xs), my = d3.mean(ysv);
-    const b = d3.sum(xs, (v, i) => (v - mx) * (ysv[i] - my)) / d3.sum(xs, v => (v - mx) ** 2), a = my - b * mx;
-    const [x0, x1] = x.domain();
-    fitLine.transition().duration(700).attr("x1", x(x0)).attr("x2", x(x1)).attr("y1", y(a + b * x0)).attr("y2", y(a + b * x1));
-    label.text(`${s.name}: r = ${d3.format("+.2f")(r)}`);
-
-    const fell = s.pts.filter(p => p.dInf < 0), rose = fell.filter(p => p.dU > 0);
-    const pct = Math.round(rose.length / fell.length * 100);
-    d3.select("#noise-readout").html(key === "kaggle"
-      ? `<span class="big">${pct}%</span><span class="big-label">of days with falling inflation saw unemployment rise</span><br>
-         That is a coin flip. Unemployment in this file jumps randomly: its day-to-day autocorrelation is
-         <strong>${d3.format(".2f")(finLag)}</strong>, versus <strong>${d3.format(".2f")(econLag)}</strong> for real monthly
-         U.S. unemployment (economics.csv). This dataset cannot answer our question.`
-      : `<span class="big">${pct}%</span><span class="big-label">of years with falling inflation saw unemployment rise (${rose.length} of ${fell.length})</span><br>
-         In real U.S. data, falling inflation came with rising unemployment <em>less than half the time</em>.
-         The cost is real in some episodes (1974–75, 1980–82) but is not automatic.`);
-  }
-  d3.selectAll("#noise-seg button").on("click", function () {
-    d3.selectAll("#noise-seg button").classed("active", false);
-    d3.select(this).classed("active", true);
-    render(this.dataset.d);
-  });
-  render("kaggle");
 }
