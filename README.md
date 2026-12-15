@@ -5,7 +5,7 @@ inflation must cost jobs, using real U.S. and international data plus a simple e
 
 **Live demo:** [https://hariniinarayanan.github.io/CMSC471Project3/](https://hariniinarayanan.github.io/CMSC471Project3/)
 
-## Team
+## Canvas Group 17
  
 - Harini Narayanan
 - Nithya Sunkara
