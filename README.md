@@ -5,8 +5,8 @@ inflation must cost jobs, using real U.S. and international data plus a simple e
 
 **Live demo:** [https://hariniinarayanan.github.io/CMSC471Project3/](https://hariniinarayanan.github.io/CMSC471Project3/)
 
-## Canvas Group 17
- 
+## Team
+Canvas Group 17
 - Harini Narayanan
 - Nithya Sunkara
 - Samantha Peguero
@@ -21,7 +21,6 @@ inflation must cost jobs, using real U.S. and international data plus a simple e
 4. **Around the world**: every disinflation episode detected in World Bank data. Dots show inflation cut vs. rise
    in unemployment, bars show the share painless by decade, and you can filter by income group, toggle the data
    source, and click a dot to drill into a country.
-5. **A dataset that can't answer**: day-to-day changes in a synthetic Kaggle dataset vs. year-to-year U.S. changes.
 
 ## Data
 - `data/inflation interest unemployment.csv`: World Bank World Development Indicators (CPI inflation, real interest
@@ -31,3 +30,9 @@ inflation must cost jobs, using real U.S. and international data plus a simple e
 ## Running
 Code: `index.html`, `css/styles.css`, `js/script.js`. Serve the folder over HTTP (e.g. `python3 -m http.server`)
 or use GitHub Pages. Opening the file directly from disk blocks the CSV loads.
+
+## Acknowledgements
+ 
+- Phillips (1958), *Economica*; Samuelson & Solow (1960), *AER*; Phelps (1967), *Economica*; Friedman (1968), *AER*; Ball (1994), "What Determines the Sacrifice Ratio?", NBER
+- [D3.js v7](https://d3js.org)
+- Page styling follows our earlier CMSC471 assignments.
