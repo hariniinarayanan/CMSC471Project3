@@ -5,6 +5,12 @@ inflation must cost jobs, using real U.S. and international data plus a simple e
 
 **Live demo:** [https://hariniinarayanan.github.io/CMSC471Project3/](https://hariniinarayanan.github.io/CMSC471Project3/)
 
+## Team
+ 
+- Harini Narayanan
+- Nithya Sunkara
+- Samantha Peguero
+
 ## Interactive pieces
 1. **The feared price**: drag an inflation target along a stylized Phillips curve to see the textbook job cost.
 2. **America's attempts**: an animated connected scatter of U.S. inflation vs. unemployment (1970–2021) with four
